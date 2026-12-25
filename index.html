@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escape Room Juárez</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #17252d;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    background: #263b46;
+    padding: 40px 25px;
+    border-radius: 18px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+h1 {
+    color: #f2c14e;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+button {
+    background: #f2c14e;
+    color: #17252d;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #ffd76a;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: none;
+    margin-top: 20px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+
+.message {
+    margin-top: 20px;
+    font-weight: bold;
+    color: #f2c14e;
+}
+
+.audio-container {
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- STAGE 1: WELCOME -->
+
+    <div id="stage1">
+        <h1>¡Bienvenidos al Escape Room Juárez!</h1>
+
+        <p>
+            ¡La aventura continúa!
+            Resuelvan los acertijos para descubrir
+            su siguiente pista y avanzar en la misión.
+        </p>
+
+        <button onclick="nextStage(2)">
+            Comenzar
+        </button>
+    </div>
+
+
+    <!-- STAGE 2: COLOR PUZZLE -->
+
+    <div id="stage2" class="hidden">
+        <h1>Desafío de colores</h1>
+
+        <p>
+            ¿Cuál es el orden correcto de la secuencia de colores?
+        </p>
+
+        <p>
+            <strong>Ejemplo de abreviaturas:</strong><br>
+            Az, Am, R, Na, V, Ma
+        </p>
+
+        <p>
+            Escriban la secuencia correcta utilizando
+            las abreviaturas y separándolas con comas.
+        </p>
+
+        <input
+            type="text"
+            id="colorAnswer"
+            placeholder="Ejemplo: R, Am, V..."
+        >
+
+        <button onclick="checkAnswer()">
+            Comprobar respuesta
+        </button>
+
+        <div id="feedback" class="message"></div>
+    </div>
+
+
+    <!-- STAGE 3: CONGRATULATIONS -->
+
+    <div id="stage3" class="hidden">
+        <h1>¡Felicidades!</h1>
+
+        <p>
+            ¡Lo lograron! Han resuelto el desafío.
+            Continúen con su misión para descubrir
+            la siguiente pista.
+        </p>
+
+        <button onclick="showAudio()">
+            Escúchame
+        </button>
+
+        <div id="audioSection" class="audio-container hidden">
+
+            <iframe
+                src="https://drive.google.com/file/d/1z7rZHqt6gldU_dUNx5oxi9Fvy-Wc0InJ/preview"
+                width="100%"
+                height="100"
+                allow="autoplay"
+                style="border: none; border-radius: 10px;">
+            </iframe>
+
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+
+function nextStage(stage) {
+    document.getElementById("stage1").classList.add("hidden");
+    document.getElementById("stage2").classList.add("hidden");
+    document.getElementById("stage3").classList.add("hidden");
+
+    document.getElementById("stage" + stage).classList.remove("hidden");
+}
+
+function checkAnswer() {
+
+    const correctAnswer = [
+        "R", "Am", "V", "M",
+        "Az", "V", "Na", "Vm"
+    ];
+
+    const userAnswer = document
+        .getElementById("colorAnswer")
+        .value
+        .split(",")
+        .map(color => color.trim().toLowerCase())
+        .filter(color => color !== "");
+
+    const correct = userAnswer.length === correctAnswer.length &&
+        userAnswer.every((color, index) =>
+            color === correctAnswer[index].toLowerCase()
+        );
+
+    const feedback = document.getElementById("feedback");
+
+    if (correct) {
+        feedback.textContent = "¡Respuesta correcta! ¡Muy bien!";
+        setTimeout(() => nextStage(3), 1200);
+    } else {
+        feedback.textContent =
+            "Respuesta incorrecta. ¡Intenten de nuevo!";
+    }
+}
+
+function showAudio() {
+    document.getElementById("audioSection")
+        .classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
